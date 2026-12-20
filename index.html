@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Friend or Enemy? | Alishba Quiz Land</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Are you a real friend or a secret enemy? Take the quiz and see your score on the scoreboard! By Alishba Quiz Land.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap">
+<style>
+:root{--sky1:#bfe0ff;--sky2:#eaf5ff;--card:#fffdf8;--ink:#172043;--blue:#1e86ff;--pink:#ff4f87;--yellow:#ffe27a;--line:#9cc8f5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Fredoka",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(var(--sky1),var(--sky2));display:flex;justify-content:center;padding:18px 14px 30px;overflow-x:hidden}
+.wrap{width:100%;max-width:440px;text-align:center;position:relative;z-index:2}
+.fl{position:fixed;bottom:-60px;font-size:28px;opacity:.55;animation:up linear infinite;z-index:1;pointer-events:none}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
+.logo{font-size:34px;font-weight:700;line-height:1;margin:6px 0 10px}
+.logo b{color:var(--pink)}.logo u{color:var(--blue);text-decoration:none}
+.note{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:22px 18px;margin:10px 0;box-shadow:0 6px 0 rgba(30,134,255,.18);animation:pop .4s}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.big{font-size:30px;font-weight:700;line-height:1.15;margin:0 0 8px}
+.big b{color:var(--pink)}.big u{color:var(--blue);text-decoration:none}
+.sub{opacity:.75;margin:0 0 6px}
+.btn{display:block;width:100%;border:0;border-radius:999px;padding:16px;font:inherit;font-size:21px;font-weight:700;color:#fff;background:var(--blue);box-shadow:0 6px 0 #0f5fc0;margin:14px 0 6px;cursor:pointer;transition:transform .1s}
+.btn.alt{background:var(--pink);box-shadow:0 6px 0 #c22d62}
+.btn:active{transform:translateY(4px)}
+.inp{position:relative}
+.inp input{width:100%;border:3px solid var(--blue);border-radius:999px;padding:16px 58px 16px 20px;font:inherit;font-size:20px;background:var(--card);color:var(--ink)}
+.inp span{position:absolute;right:20px;top:50%;transform:translateY(-50%);opacity:.6}
+.tabs{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;background:var(--card);border:2px dashed var(--pink);border-radius:20px;padding:10px;margin-bottom:6px}
+.tabs i{font-style:normal;width:28px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:14px;background:rgba(30,134,255,.12)}
+.tabs i.on{background:var(--blue);color:#fff;transform:scale(1.12)}
+.tabs i.done{background:var(--yellow)}
+.qlabel{display:inline-block;background:var(--yellow);padding:4px 22px;border-radius:6px;font-weight:700;transform:rotate(-2deg);margin-top:6px}
+.qtext{font-size:22px;font-weight:600;margin:8px 4px 14px;line-height:1.3;animation:pop .35s}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:14px 6px;font:inherit;font-size:17px;font-weight:600;color:var(--ink);cursor:pointer;box-shadow:0 6px 0 rgba(30,134,255,.2);animation:pop .4s}
+.opt em{display:block;font-style:normal;font-size:56px;line-height:1.2}
+.opt.pick{border-color:var(--pink);background:#ffe8f0;transform:scale(1.06)}
+.score{font-size:64px;font-weight:700;color:var(--pink);line-height:1}
+.msg{font-size:14px;opacity:.8;margin-top:8px}
+.m{width:130px;height:120px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(2deg)}}
+.pill{display:inline-block;background:var(--card);border-radius:14px;padding:8px 20px;border:2px solid var(--line)}
+.board{display:flex;flex-direction:column;gap:14px;margin-top:14px;text-align:left}
+.row{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:12px 14px;display:flex;gap:12px;align-items:center;position:relative;animation:pop .4s}
+.rk{position:absolute;left:-8px;top:-10px;width:32px;height:32px;border-radius:50%;background:var(--yellow);display:grid;place-items:center;font-weight:700}
+.av{font-size:38px;width:54px;height:54px;border-radius:50%;background:var(--sky1);display:grid;place-items:center;flex:none}
+.info{flex:1;min-width:0}
+.nm{display:flex;justify-content:space-between;font-weight:700;font-size:19px}
+.nm span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm b{color:var(--pink)}
+.pb{height:14px;border-radius:14px;background:rgba(255,79,135,.18);margin-top:6px;overflow:hidden}
+.pb i{display:block;height:100%;background:var(--pink);border-radius:14px}
+.mk{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.mk .inp input{font-size:17px;padding:12px 18px}
+.foot{margin-top:26px;font-size:15px;opacity:.9}
+.foot a{color:var(--pink);font-weight:700;text-decoration:none}
+.hire{margin-top:12px;background:var(--card);border:2px dashed var(--pink);border-radius:16px;padding:10px 14px;font-size:15px}
+.hire:empty{display:none}
+#cv{position:fixed;inset:0;pointer-events:none;z-index:5}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="wrap">
+  <div class="logo">Friend or <b>Enemy</b>? <u>😈</u></div>
+  <div id="app"></div>
+  <div class="foot">Made with 💙 by <b>Alishba Quiz Land</b> 🎡<span id="tt"></span></div>
+  <div class="hire" id="hire"></div>
+</div>
+
+<script>
+/* ================= SETTINGS (yahan badlo) ================= */
+var DEFAULT_OWNER = "Alishba";          // quiz owner ka default naam
+var TIKTOK = "alishbaquizland";                        // apna TikTok handle likho, jaise "alishbaquizland" (@ ke bina)
+var FIREBASE_CONFIG = null;             // Firebase ke steps ke baad yahan config paste hoga
+
+/* ================= QUESTIONS (yahan badlo) ================= */
+// Har sawal mein: a = POINT wala jawab, b = doosra jawab. (Position quiz mein khud shuffle hoti hai.)
+// FUNNY: a = friend wala jawab.  Naya sawal: ek line copy karke text badlo.
+var BASE = [
+ {q:"You found out your friend's secret. Now what?", a:{e:"🤐",t:"Keep it secret"}, b:{e:"📢",t:"Tell everyone"}},
+ {q:"Your friend can't understand the homework.", a:{e:"🤓",t:"Explain patiently"}, b:{e:"🤷",t:"Say: Google it"}},
+ {q:"You found your friend's embarrassing old photo.", a:{e:"🗑️",t:"Delete it"}, b:{e:"😈",t:"Send to the group"}},
+ {q:"The teacher scolds your friend in front of everyone.", a:{e:"🤝",t:"Stand up for them"}, b:{e:"🍿",t:"Watch quietly"}},
+{q:"Does Alishba always help others?", a:{e:"❤️",t:"Yes, she's always ready to help!"}, b:{e:"😂",t:"Yes, but first she'll give a little lecture!"}},
+{q:"Your friend says 'I'm on my way' but hasn't even left home. What do you do?", a:{e:"😂",t:"Send a search party"}, b:{e:"🤡",t:"Believe them for the 100th time"}},
+{q:"What would Alishba do if she saw a totally unexpected question in the exam?", a:{e:"😭",t:"Blame the teacher"}, b:{e:"😂",t:"Write anything with full confidence"}},
+];
+// OWNER wale sawal: sirf default owner ke quiz mein aate hain. a = SAHI jawab (owner ka asli jawab). {O} = owner ka naam.
+var OWNERQ = [
+ {q:"What is {O}'s favourite colour?", a:{e:"🖤",t:"Black"}, b:{e:"💗",t:"Pink"}},
+ {q:"What is {O}'s favourite food?", a:{e:"🍛",t:"Biryani"}, b:{e:"🍕",t:"Pizza"}},
+{q:"Your friend says 'I'm scrolling TikTok' but is actually studying. What do you think?", a:{e:"🤯",t:"That's impossible!"}, b:{e:"😂",t:"Maybe their phone is studying too!"}},
+];
+// Doosre logon ke quiz (?name=Sara) mein owner wale sawal ki jagah ye funny sawal aate hain.
+var EXTRA = [
+ {q:"You found out who your friend has a crush on!", a:{e:"🤫",t:"Zip it, secret safe"}, b:{e:"😏",t:"Tease them in class"}},
+ {q:"Your friend sings terribly and asks: am I good?", a:{e:"🎤",t:"You are amazing!"}, b:{e:"🙉",t:"Please stop"}},
+ {q:"Your friend whispers a joke in a serious class.", a:{e:"😶",t:"Hold the laugh"}, b:{e:"🤣",t:"Burst out laughing"}}
+];
+
+/* ================= RESULTS ================= */
+var RESULTS = [
+ {min:9, t:"Best Friend 🏆", m:"you are more family than friend!"},
+ {min:6, t:"Good Friend 😎", m:"you are a great friend, just keep your hands off the tiffin."},
+ {min:3, t:"Frenemy 😅", m:"half friend, half enemy. Can't live with you, can't live without you!"},
+ {min:0, t:"Secret Agent 🕵️", m:"you are an enemy spy! You know everyone's secrets."}
+];
+
+/* ================= CODE (yahan kuch mat badlo) ================= */
+var BAD = ["fuck","shit","bitch","porn","sex","nude","asshole","dick"];
+var AV = ["🐰","🦌","🐆","🐺","🐼","🐱","🐻","🦊","🐸","🐯"];
+var params = new URLSearchParams(location.search);
+var OWNER = (params.get("name") || DEFAULT_OWNER).replace(/[^A-Za-z0-9 ]/g, "").trim().slice(0, 15) || DEFAULT_OWNER;
+var SLUG = OWNER.toLowerCase().replace(/[^a-z0-9]/g, "") || "alishba";
+var QS;
+if(SLUG === DEFAULT_OWNER.toLowerCase().replace(/[^a-z0-9]/g, "")){
+  QS = BASE.slice();
+  OWNERQ.forEach(function(q, k){ QS.splice(1 + k * 3, 0, {q:q.q.replace("{O}", OWNER), a:q.a, b:q.b}); });
+} else {
+  QS = BASE.concat(EXTRA);
+}
+var app = document.getElementById("app");
+var name = "", i = 0, score = 0, locked = false, mine = null;
+
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function clean(s){ var t = s.toLowerCase().replace(/[^a-z]/g, ""); return !BAD.some(function(w){ return t.indexOf(w) > -1; }); }
+
+(function(){
+  var h = "", em = ["💙","⭐","🎡","😈","💌","✨","🐼"];
+  for(var k = 0; k < 9; k++) h += '<span class="fl" style="left:' + (k * 11 + 2) + '%;animation-duration:' + (9 + k * 2) + 's;animation-delay:-' + (k * 3) + 's">' + em[k % em.length] + '</span>';
+  document.body.insertAdjacentHTML("afterbegin", h);
+  if(TIKTOK){ var a = document.getElementById("tt"); a.innerHTML = ' · <a href="https://www.tiktok.com/@' + esc(TIKTOK) + '" target="_blank" rel="noopener">TikTok @' + esc(TIKTOK) + '</a>';
+    document.getElementById("hire").innerHTML = '✨ Want a custom quiz made for you or your class?<br><a href="https://www.tiktok.com/@' + esc(TIKTOK) + '" target="_blank" rel="noopener">DM me on TikTok @' + esc(TIKTOK) + '</a> 💌';
+  }
+})();
+
+function mascot(mood){
+  var eyes = mood === "mad" ? '<path d="M38 52l12 5M82 52l-12 5" stroke="#3a2418" stroke-width="4" stroke-linecap="round"/>' : "";
+  var mouth = mood === "happy" ? '<path d="M54 70q6 8 12 0" stroke="#3a2418" stroke-width="4" fill="none" stroke-linecap="round"/>' : '<path d="M55 71q5 4 10 0" stroke="#3a2418" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  return '<svg class="m" viewBox="0 0 120 110"><circle cx="24" cy="26" r="16" fill="#3a2418"/><circle cx="96" cy="26" r="16" fill="#3a2418"/><ellipse cx="60" cy="62" rx="50" ry="42" fill="#fff" stroke="#3a2418" stroke-width="3"/><circle cx="42" cy="64" r="5" fill="#3a2418"/><circle cx="78" cy="64" r="5" fill="#3a2418"/>' + eyes + '<ellipse cx="30" cy="76" rx="9" ry="6" fill="#ffb6c8"/><ellipse cx="90" cy="76" rx="9" ry="6" fill="#ffb6c8"/>' + mouth + '</svg>';
+}
+
+function confetti(){
+  var c = document.getElementById("cv"), x = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  var cols = ["#ff4f87","#1e86ff","#ffe27a","#3ddc97","#a78bfa"], p = [];
+  for(var k = 0; k < 110; k++) p.push({x:Math.random() * c.width, y:-20 - Math.random() * c.height * .5, r:4 + Math.random() * 6, v:2 + Math.random() * 4, s:Math.random() * 2 - 1, c:cols[k % 5]});
+  var t = 0;
+  (function f(){
+    x.clearRect(0, 0, c.width, c.height);
+    p.forEach(function(q){ q.y += q.v; q.x += q.s; x.fillStyle = q.c; x.fillRect(q.x, q.y, q.r, q.r * 1.6); });
+    if(++t < 150) requestAnimationFrame(f); else x.clearRect(0, 0, c.width, c.height);
+  })();
+}
+
+function home(){
+  app.innerHTML = mascot("mad") + '<div class="note"><div class="big">are you <u>' + esc(OWNER) + '</u>\'s<br><b>friend</b> or <b>enemy</b>?</div><p class="sub">' + QS.length + ' questions. Answer honestly!</p></div><button class="btn" id="st">start quiz ➜</button><button class="btn alt" id="sb">scoreboard 🏆</button>';
+  document.getElementById("st").onclick = nameScreen;
+  document.getElementById("sb").onclick = board;
+}
+
+function nameScreen(){
+  app.innerHTML = mascot("happy") + '<div class="note"><div class="big">what is your <b>name</b>?</div><div class="inp"><input id="nm" maxlength="15" placeholder="first name or nickname"><span id="ct">0/15</span></div><p class="msg" id="er"></p></div><button class="btn" id="go">continue ➜</button>';
+  var nm = document.getElementById("nm");
+  nm.oninput = function(){ document.getElementById("ct").textContent = nm.value.length + "/15"; };
+  document.getElementById("go").onclick = function(){
+    var v = nm.value.trim();
+    if(!v){ nm.focus(); return; }
+    if(!clean(v)){ document.getElementById("er").textContent = "Please use a nice nickname 🙂"; return; }
+    name = v; i = 0; score = 0; ask();
+  };
+}
+
+function ask(){
+  locked = false;
+  var q = QS[i], flip = Math.random() < 0.5, c1 = flip ? q.b : q.a, c2 = flip ? q.a : q.b, tabs = "";
+  QS.forEach(function(_, k){ tabs += '<i class="' + (k === i ? "on" : k < i ? "done" : "") + '">' + (k + 1) + '</i>'; });
+  app.innerHTML = '<div class="tabs">' + tabs + '</div>' + mascot("happy") + '<div class="qlabel">Question ' + (i + 1) + '</div><div class="qtext">' + esc(q.q) + '</div><div class="opts"><button class="opt" data-d="' + (flip ? 0 : 1) + '"><em>' + c1.e + '</em>' + esc(c1.t) + '</button><button class="opt" data-d="' + (flip ? 1 : 0) + '"><em>' + c2.e + '</em>' + esc(c2.t) + '</button></div>';
+  app.querySelectorAll(".opt").forEach(function(b){
+    b.onclick = function(){
+      if(locked) return; locked = true;
+      if(b.getAttribute("data-d") === "1") score++;
+      b.classList.add("pick");
+      setTimeout(function(){ i++; if(i < QS.length) ask(); else finish(); }, 450);
+    };
+  });
+}
+
+function pick(s){ for(var k = 0; k < RESULTS.length; k++){ if(s >= RESULTS[k].min) return RESULTS[k]; } return RESULTS[RESULTS.length - 1]; }
+
+function finish(){
+  var r = pick(score), h = 0;
+  for(var k = 0; k < name.length; k++) h += name.charCodeAt(k);
+  mine = {quiz:SLUG, name:name, score:score, total:QS.length, av:AV[h % AV.length], at:Date.now()};
+  save(mine);
+  app.innerHTML = mascot(score >= 6 ? "happy" : "mad") + '<div class="note"><div class="sub">' + esc(name) + ', your result</div><div class="score">' + score + '/' + QS.length + '</div><div class="big" style="font-size:27px;margin-top:10px">' + r.t + '</div><p class="sub" style="margin-top:8px">' + esc(name) + ', ' + r.m + '</p></div><button class="btn" id="sb">see scoreboard 🏆</button><button class="btn alt" id="sh">send to friends 💌</button><div class="msg" id="msg"></div><div class="mk"><div class="sub">Want your own quiz? Type your name 👇</div><div class="inp"><input id="mn" maxlength="15" placeholder="your name"></div><button class="btn" id="mg" style="font-size:18px;padding:12px">make my quiz ✨</button></div>';
+  document.getElementById("sb").onclick = board;
+  document.getElementById("sh").onclick = function(){ share(r); };
+  document.getElementById("mg").onclick = function(){
+    var v = document.getElementById("mn").value.trim();
+    if(!v || !clean(v)) return;
+    made(v);
+  };
+  if(score >= 6) confetti();
+}
+
+function made(v){
+  var url = location.href.split("#")[0].split("?")[0] + "?name=" + encodeURIComponent(v);
+  app.innerHTML = mascot("happy") + '<div class="note"><div class="big">your quiz is <b>ready</b>! 🎉</div><p class="sub">Send this link to your friends. They will answer questions about <b>' + esc(v) + '</b> and appear on your scoreboard.</p><div class="inp"><input id="lk" readonly value="' + esc(url) + '"></div></div><button class="btn alt" id="cp">copy link 📋</button><button class="btn" id="op">open my quiz ➜</button><div class="msg" id="msg"></div>';
+  document.getElementById("op").onclick = function(){ location.href = url; };
+  document.getElementById("cp").onclick = function(){
+    var m = document.getElementById("msg"), i2 = document.getElementById("lk");
+    try { navigator.clipboard.writeText(url).then(function(){ m.textContent = "Link copied! Paste it in WhatsApp, Snapchat or Instagram."; }, function(){ i2.select(); m.textContent = "Press and hold the link above to copy it."; }); }
+    catch(e){ i2.select(); m.textContent = "Press and hold the link above to copy it."; }
+  };
+}
+
+function share(r){
+  var text = "I got " + r.t + " (" + score + "/" + QS.length + ") on " + OWNER + "'s quiz! Are you a friend or an enemy?";
+  var url = location.href.split("#")[0], msg = document.getElementById("msg");
+  if(navigator.share){ navigator.share({text:text, url:url}).catch(function(){}); return; }
+  try { navigator.clipboard.writeText(text + " " + url).then(function(){ msg.textContent = "Link copied! Paste it in WhatsApp or Snapchat."; }, function(){ msg.textContent = "Copy the link from your browser."; }); }
+  catch(e){ msg.textContent = "Copy the link from your browser."; }
+}
+
+/* ===== scoreboard: Firebase if configured, else this device only ===== */
+var fbp = null;
+function fb(){
+  if(fbp) return fbp;
+  fbp = (async function(){
+    if(!FIREBASE_CONFIG) return null;
+    try {
+      var a = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+      var f = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+      return {f:f, db:f.getFirestore(a.initializeApp(FIREBASE_CONFIG))};
+    } catch(e){ return null; }
+  })();
+  return fbp;
+}
+function localList(){ try { return JSON.parse(localStorage.getItem("aql_" + SLUG) || "[]"); } catch(e){ return []; } }
+async function save(rec){
+  var s = await fb();
+  if(s){ try { await s.f.addDoc(s.f.collection(s.db, "scores"), rec); return; } catch(e){} }
+  try { var l = localList(); l.push(rec); localStorage.setItem("aql_" + SLUG, JSON.stringify(l.slice(-50))); } catch(e){}
+}
+async function board(){
+  app.innerHTML = '<div class="note"><div class="big">🏆 Scoreboard 🏆</div><p class="sub">' + esc(OWNER) + '\'s friends</p></div><div id="cnt"></div><div class="board" id="bd"></div><button class="btn" id="bk">back ➜</button>';
+  document.getElementById("bk").onclick = home;
+  var list = localList(), s = await fb();
+  if(s){
+    try {
+      var q = s.f.query(s.f.collection(s.db, "scores"), s.f.where("quiz", "==", SLUG), s.f.limit(100));
+      var snap = await s.f.getDocs(q);
+      list = snap.docs.map(function(d){ return d.data(); });
+    } catch(e){}
+  }
+  list.sort(function(a, b){ return b.score - a.score || a.at - b.at; });
+  list = list.slice(0, 20);
+  document.getElementById("cnt").innerHTML = '<span class="pill">' + list.length + ' friend' + (list.length === 1 ? "" : "s") + ' played</span>';
+  var h = "";
+  list.forEach(function(p, k){
+    h += '<div class="row"><div class="rk">' + (k + 1) + '</div><div class="av">' + esc(p.av || "🐼") + '</div><div class="info"><div class="nm"><span>' + esc(p.name) + '</span><span><b>' + (+p.score || 0) + '</b>/' + (+p.total || QS.length) + '</span></div><div class="pb"><i style="width:' + Math.round((+p.score || 0) / (+p.total || QS.length) * 100) + '%"></i></div></div></div>';
+  });
+  document.getElementById("bd").innerHTML = h || '<div class="msg">No one has played yet. Be the first!</div>';
+}
+
+home();
+</script>
+</body>
+</html>
