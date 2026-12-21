@@ -80,24 +80,27 @@ var FIREBASE_CONFIG = null;             // Firebase ke steps ke baad yahan confi
 // FUNNY: a = friend wala jawab.  Naya sawal: ek line copy karke text badlo.
 var BASE = [
  {q:"You found out your friend's secret. Now what?", a:{e:"🤐",t:"Keep it secret"}, b:{e:"📢",t:"Tell everyone"}},
- {q:"Your friend can't understand the homework.", a:{e:"🤓",t:"Explain patiently"}, b:{e:"🤷",t:"Say: Google it"}},
  {q:"You found your friend's embarrassing old photo.", a:{e:"🗑️",t:"Delete it"}, b:{e:"😈",t:"Send to the group"}},
- {q:"The teacher scolds your friend in front of everyone.", a:{e:"🤝",t:"Stand up for them"}, b:{e:"🍿",t:"Watch quietly"}},
-{q:"Does Alishba always help others?", a:{e:"❤️",t:"Yes, she's always ready to help!"}, b:{e:"😂",t:"Yes, but first she'll give a little lecture!"}},
+ {q:"What happens when someone asks {0} to explain the same topic again?", a:{e:"😭",t:"I just explained this 5 times!"}, b:{e:"😂",t:"Okay, let's start from zero again!"}},
 {q:"Your friend says 'I'm on my way' but hasn't even left home. What do you do?", a:{e:"😂",t:"Send a search party"}, b:{e:"🤡",t:"Believe them for the 100th time"}},
-{q:"What would Alishba do if she saw a totally unexpected question in the exam?", a:{e:"😭",t:"Blame the teacher"}, b:{e:"😂",t:"Write anything with full confidence"}},
+{q:"What would {0} do if she saw a totally unexpected question in the exam?", a:{e:"😭",t:"Blame the teacher"}, b:{e:"😂",t:"Write anything with full confidence"}},
+
 ];
 // OWNER wale sawal: sirf default owner ke quiz mein aate hain. a = SAHI jawab (owner ka asli jawab). {O} = owner ka naam.
-var OWNERQ = [
- {q:"What is {O}'s favourite colour?", a:{e:"🖤",t:"Black"}, b:{e:"💗",t:"Pink"}},
- {q:"What is {O}'s favourite food?", a:{e:"🍛",t:"Biryani"}, b:{e:"🍕",t:"Pizza"}},
+var OWNERQ = [{q:"What would Alishba do if someone took her phone?", a:{e:"😱",t:"Panic immediately!"}, b:{e:"😎",t:"Ask for it back calmly!"}},
+  {q:"Does Alishba always help others?", a:{e:"❤️",t:"Yes, she's always ready to help!"}, b:{e:"😂",t:"Yes, but first she'll give a little lecture!"}},
+  {q:"If Alishba had a superpower, what would she choose?", a:{e:"🕒",t:"Stop time!"}, b:{e:"🧠",t:"Read minds!"}},
+{q:"What is  Alishba most likely to buy even when she doesn't need it?", a:{e:"🍫",t:"Snacks, obviously!"}, b:{e:"🛍️",t:"Cute little things!"}},
+ 
 {q:"Your friend says 'I'm scrolling TikTok' but is actually studying. What do you think?", a:{e:"🤯",t:"That's impossible!"}, b:{e:"😂",t:"Maybe their phone is studying too!"}},
 ];
 // Doosre logon ke quiz (?name=Sara) mein owner wale sawal ki jagah ye funny sawal aate hain.
 var EXTRA = [
  {q:"You found out who your friend has a crush on!", a:{e:"🤫",t:"Zip it, secret safe"}, b:{e:"😏",t:"Tease them in class"}},
- {q:"Your friend sings terribly and asks: am I good?", a:{e:"🎤",t:"You are amazing!"}, b:{e:"🙉",t:"Please stop"}},
- {q:"Your friend whispers a joke in a serious class.", a:{e:"😶",t:"Hold the laugh"}, b:{e:"🤣",t:"Burst out laughing"}}
+ {q:"Your friend whispers a joke in a serious class.", a:{e:"😶",t:"Hold the laugh"}, b:{e:"🤣",t:"Burst out laughing"}},
+ {q:"Your friend becomes famous overnight. What do you do?", a:{e:"🌟",t:"Ask for an autograph!"}, b:{e:"😂",t:"Remind them of their old selfies!"}},
+ {q:"Your friend suddenly becomes a detective.", a:{e:"🕵️",t:"Help solve the mystery!"}, b:{e:"🤡",t:"Become the main suspect!"}},
+ {q:"What would you do if your friend was going through a difficult time?", a:{e:"❤️",t:"Listen and support them"}, b:{e:"🤔",t:"Give them some space"}}
 ];
 
 /* ================= RESULTS ================= */
@@ -175,7 +178,9 @@ function nameScreen(){
 
 function ask(){
   locked = false;
-  var q = QS[i], flip = Math.random() < 0.5, c1 = flip ? q.b : q.a, c2 = flip ? q.a : q.b, tabs = "";
+  var q = QS[i];
+q = {q: q.q.replace(/\{0\}/g, OWNER), a: q.a, b: q.b};
+var flip = Math.random() < 0.5, c1 = flip ? q.b : q.a, c2 = flip ? q.a : q.b, tabs = "";
   QS.forEach(function(_, k){ tabs += '<i class="' + (k === i ? "on" : k < i ? "done" : "") + '">' + (k + 1) + '</i>'; });
   app.innerHTML = '<div class="tabs">' + tabs + '</div>' + mascot("happy") + '<div class="qlabel">Question ' + (i + 1) + '</div><div class="qtext">' + esc(q.q) + '</div><div class="opts"><button class="opt" data-d="' + (flip ? 0 : 1) + '"><em>' + c1.e + '</em>' + esc(c1.t) + '</button><button class="opt" data-d="' + (flip ? 1 : 0) + '"><em>' + c2.e + '</em>' + esc(c2.t) + '</button></div>';
   app.querySelectorAll(".opt").forEach(function(b){
